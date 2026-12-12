@@ -2729,7 +2729,7 @@ window.setWiz = function (k, v) {
   const st = window.VISUAL_LAB_STATE;
   st.wiz = st.wiz || { use: '', a: {} };
   if (k === 'use') { if (st.wiz.use !== v) st.wiz = { use: v, a: {} }; } else st.wiz.a[k] = v;
-  renderMainContent();
+  window.setAdvisor('wizTick', Date.now());  // setAdvisor 会重新渲染；renderMainContent 在闭包里，外面调不到
 };
 
 </script>
