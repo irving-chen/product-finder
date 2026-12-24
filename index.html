@@ -14,7 +14,7 @@
       if (pl.length) {
         var o = pl.map(function (x) { return [x.name || '', x.items.map(function (i) { return [i.p, i.c, i.o || [], i.a || [], i.q || 1, i.n || '', 0, i.u || '', i.aq || 0, i.k || 0].concat(i.no ? [Object.keys(i.no)] : []); }), x.id || ''].concat(x.nd ? [x.nd] : []); });
         var c = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).split('+').join('-').split('/').join('_').replace(/=+$/, '');
-        if (c.length < 12000) h += (h.length > 1 ? '&' : (h ? '' : '#')) + 'cfg=' + c;
+        if (c.length < 12000) h += (h.length > 1 ? '&' : (h ? '' : '#')) + 'mv=1&cfg=' + c;
       }
     }
     if (L) L.setItem('hub_moved', '1');
