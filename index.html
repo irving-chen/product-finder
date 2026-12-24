@@ -9,15 +9,16 @@
   try {
     if (L && L.getItem('hub_me') === '1' && !/[?&]me=/.test(q)) q += (q ? '&' : '?') + 'me=1';
     // A plan saved in this browser goes along once (products and quantities only, no contact details).
-    if (L && !L.getItem('hub_moved') && !/[#&]cfg=/.test(h)) {
+    if (L && !L.getItem('hub_moved') && !/[#&]cfg=/.test(h)) {   // a link that already holds a plan: carry ours next time
       var P = JSON.parse(L.getItem('unitreePlans.v1') || 'null'), pl = ((P && P.plans) || []).filter(function (x) { return x && x.items && x.items.length; });
       if (pl.length) {
         var o = pl.map(function (x) { return [x.name || '', x.items.map(function (i) { return [i.p, i.c, i.o || [], i.a || [], i.q || 1, i.n || '', 0, i.u || '', i.aq || 0, i.k || 0].concat(i.no ? [Object.keys(i.no)] : []); }), x.id || ''].concat(x.nd ? [x.nd] : []); });
         var c = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).split('+').join('-').split('/').join('_').replace(/=+$/, '');
-        if (c.length < 12000) h += (h.length > 1 ? '&' : (h ? '' : '#')) + 'mv=1&cfg=' + c;
+        if (h.length < 2) h = '#' + location.search.slice(1).split('&').filter(function (x) { return x && !/^(me|s)=/.test(x); }).join('&');
+        h += (h.length > 1 ? '&' : '') + 'mv=1&cfg=' + c;
       }
+      L.setItem('hub_moved', '1');
     }
-    if (L) L.setItem('hub_moved', '1');
   } catch (e) {}
   window.__to = N + q + h;
   location.replace(window.__to);
